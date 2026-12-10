@@ -1475,3 +1475,48 @@ a {
         width: 100%;
     }
 }
+
+/* ZANDO 2.0 — Fenêtre compte adaptée aux mobiles */
+.modal-overlay {
+    overflow-y: auto;
+    align-items: center;
+    padding: 12px;
+}
+
+.modal {
+    width: min(100%, 480px);
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    box-sizing: border-box;
+}
+
+.modal button {
+    min-height: 44px;
+}
+
+@media (max-width: 700px) {
+    .modal-overlay {
+        padding: 8px;
+        align-items: center;
+    }
+
+    .modal {
+        width: 100%;
+        max-height: calc(100vh - 16px);
+        max-height: calc(100dvh - 16px);
+        padding: 24px 16px;
+        border-radius: 16px;
+    }
+
+    .modal-close {
+        position: sticky;
+        float: right;
+        top: 0;
+        z-index: 5;
+        margin-top: -8px;
+        margin-right: -5px;
+    }
+}
