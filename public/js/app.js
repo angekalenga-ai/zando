@@ -3083,6 +3083,16 @@ function showLoginForm() {
                 Se connecter
             </button>
 
+            <div style="text-align:right;margin:-5px 0 15px;">
+                <button
+                    type="button"
+                    id="forgotPasswordBtn"
+                    style="border:0;background:none;color:#2563eb;font-weight:700;cursor:pointer;padding:4px 0;"
+                >
+                    Mot de passe oublié ?
+                </button>
+            </div>
+
             <div style="text-align:center;margin:16px 0;color:#64748b;">
                 — ou —
             </div>
@@ -3152,6 +3162,53 @@ function showLoginForm() {
         "submit",
         loginZando
     );
+
+    // ZANDO PASSWORD RECOVERY HANDLER
+    const forgotPasswordButton = document.getElementById("forgotPasswordBtn");
+
+    forgotPasswordButton?.addEventListener("click", async () => {
+        const emailInput = document.getElementById("loginEmail");
+        const message = document.getElementById("loginMessage");
+        const email = emailInput?.value.trim();
+
+        if (!email || !emailInput?.checkValidity()) {
+            if (message) {
+                message.textContent = "Veuillez saisir une adresse e-mail valide.";
+            }
+            emailInput?.focus();
+            return;
+        }
+
+        forgotPasswordButton.disabled = true;
+
+        if (message) {
+            message.textContent = "Envoi de l'e-mail de récupération...";
+        }
+
+        try {
+            const { error } =
+                await supabaseClient.auth.resetPasswordForEmail(email, {
+                    redirectTo: "https://angekalenga-ai.github.io/zando/reset-password.html"
+                });
+
+            if (error) throw error;
+
+            if (message) {
+                message.textContent =
+                    "Si cette adresse correspond à un compte, un e-mail de récupération a été envoyé. Vérifiez également vos courriers indésirables.";
+            }
+        } catch (error) {
+            console.error("Erreur récupération du mot de passe :", error);
+
+            if (message) {
+                message.textContent =
+                    "Impossible d'envoyer l'e-mail : " +
+                    (error.message || "Veuillez réessayer plus tard.");
+            }
+        } finally {
+            forgotPasswordButton.disabled = false;
+        }
+    });
 
     const googleButton = document.getElementById("googleLoginBtn");
 
